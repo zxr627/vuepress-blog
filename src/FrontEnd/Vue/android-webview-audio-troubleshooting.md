@@ -1,5 +1,5 @@
 ---
-title: Android WebView 录音失败排查：安全上下文、权限与本地代理
+title: Android WebView 录音失败排查
 date: 2026-12-07
 category:
   - Front End
@@ -9,11 +9,9 @@ tag:
   - WebView
 ---
 
-# Android WebView 录音失败排查：安全上下文、权限与本地代理
+# Android WebView 录音失败排查
 
 最近在一个安卓应用里接入数字人页面，遇到了一个问题：页面能打开，点击说话时却提示麦克风权限异常。
-
-<!-- more -->
 
 最开始看到这个提示，我以为是安卓应用没有申请录音权限。但检查之后发现，应用里已经声明了 `RECORD_AUDIO`，也处理了 WebView 的权限请求。问题不只是少了一个权限，而是页面的访问地址和接口地址都有问题。
 
