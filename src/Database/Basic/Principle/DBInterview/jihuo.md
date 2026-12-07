@@ -22,7 +22,9 @@ category:
 | **GitHub 源码仓库** | https://github.com/massgravel/Microsoft-Activation-Scripts |
 | 备用仓库（Azure DevOps） | https://massgrave.dev/ 首页「Latest Release」区链接 |
 | 备用仓库（自托管 Git） | https://massgrave.dev/ 首页「Latest Release」区链接 |
-| 最新版本 | **v3.12**（2026-07-04 发布） |
+| 最新版本 | **v3.14**（2026-11-11 发布） |
+
+> 版本信息核对于 2026-12-07，后续更新以 [GitHub Releases](https://github.com/massgravel/Microsoft-Activation-Scripts/releases) 为准。
 
 
 ---
@@ -242,6 +244,8 @@ iex (curl.exe -s --doh-url https://1.1.1.1/dns-query https://get.activated.win |
 - **StaticCID（联网，Win11 26100 及以上）**：微软在 Win11 build 27802 引入的漏洞导致 ZeroCID 失效，改为联网用 VAMT API 获取有效确认 ID
 - **KMS4k（离线）**：向可信存储写入伪造的 KMS 服务器响应，激活有效期最长可达 **4083 年**
 
+从 v3.12 起，TSforge 的 Windows 单独激活选项默认使用 KMS4k；该方式不需要联网，且可在更换硬件后保留激活状态。
+
 ### 重要特点
 - **不修改任何 Windows 组件、不安装任何新文件**
 - 永久有效，直到系统重装或大版本功能升级
@@ -255,11 +259,11 @@ MAS 主菜单选择 **TSforge**（绿色高亮选项），回车，等待绿色�
 
 ![TSforge激活ESU界面](https://aka.doubaocdn.com/s/pjVOVa4GI3)
 
-> 截图说明：脚本检测系统信息 → 处理 Windows ESU → 校验激活 ID（Year1~Year6）→ 安装伪造产品密钥数据 → 写入零确认 ID → 绿色提示 `[Client-ESU-Year1/2/3/6] is permanently activated with ZeroCID`。
+> 这是旧版本的示例截图，界面和 ESU 年份选项可能与当前版本不同，请以实际菜单为准。
 
 ### 关于 Windows ESU（扩展安全更新）
-- 微软官方对多数系统只提供 **3 年** ESU（如 Windows 10：2025.10 ~ 2028.10）
-- TSforge 可激活 **4-6 年** ESU 许可证，但 4-6 年属于**非官方支持**，可能仍可手动安装 LTSC 更新（Windows 10 LTSC 2021 与 22H2 同属 19041 基础构建）
+- ESU 的适用版本、更新年限和获取条件因 Windows 版本及微软政策而异，不能一概按三年计算。
+- v3.13 增加了 Windows 10 Enterprise LTSC 2021 ESU 支持，移除了第 6 年 ESU 更新激活，并自动移除可能妨碍更新检测的第 4 至第 6 年 ESU 许可证。v3.14 修复了第 4 至第 6 年 ESU 的检测问题。项目建议此前使用过 Windows 10 ESU 激活的用户查看新版说明。以上是脚本更新记录，不代表取得微软官方授权，也不保证能够获得更新。
 - 验证 ESU 是否激活：命令行执行 `slmgr.vbs /dlv`（简短输出用 `slmgr.vbs /dli`），或在 MAS 中运行「Check Activation Status」
 
 ### 如何移除 TSforge？
