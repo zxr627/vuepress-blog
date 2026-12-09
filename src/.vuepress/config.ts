@@ -25,5 +25,7 @@ export default defineUserConfig({
       },
     },
   ],
+  // Keep this manuscript in source without generating a public page.
+  pagePatterns: ["**/*.md", "!.vuepress", "!node_modules", "!Essays/Poem/CunYuMiao.md"],
   shouldPrefetch: false,
 });
