@@ -2,8 +2,11 @@ import { hopeTheme } from "vuepress-theme-hope";
 import navbar from "./navbar.js";
 import sidebar from "./sidebar.js";
 
+const hostname = "https://zxroo.top/";
+const avatar = "assets/theme/logo.jpg";
+
 export default hopeTheme({
-  hostname: "https://zxroo.top/",
+  hostname,
    
   // author: {
   //   name: "Zhaoxr",
@@ -58,7 +61,7 @@ export default hopeTheme({
   blog: {
     description: "世界和平",
     intro: "/intro.html",
-    avatar: "assets/theme/logo.png", //博客头像
+    avatar,
     medias: {
       GitHub: "https://github.com/zxr627",
       Gitee: "https://gitee.com/zxr627/projects",
@@ -90,7 +93,22 @@ export default hopeTheme({
   },
 
   plugins: {
-   
+    seo: {
+      ogp: (metadata, page, app) => {
+        const home = page.path === "/";
+        const title = home ? app.siteData.title : page.title;
+        const description = home
+          ? page.frontmatter.description || page.frontmatter.tagline
+          : metadata["og:description"];
+
+        return {
+          ...metadata,
+          "og:title": title,
+          "og:description": String(description || title),
+          "og:image": new URL(avatar, hostname).href,
+        };
+      },
+    },
     blog: {
       excerptLength: 0,
     },
@@ -100,6 +118,7 @@ export default hopeTheme({
         "VPCard",
         "FontIcon",
         "Badge",
+        "Share",
       ]
     },
     comment: {
@@ -191,4 +210,4 @@ export default hopeTheme({
 
   },
 
-});
+}, { custom: true });

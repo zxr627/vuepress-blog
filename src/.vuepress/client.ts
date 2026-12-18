@@ -1,4 +1,5 @@
 import { defineClientConfig } from "vuepress/client";
+import ArticleLayout from "./components/ArticleLayout.vue";
 import { setupTransparentNavbar } from "vuepress-theme-hope/presets/transparentNavbar.js";
 import "vuepress-theme-hope/presets/round-blogger-avatar.scss";
 import "vuepress-theme-hope/presets/shinning-feature-panel.scss";
@@ -732,6 +733,7 @@ const enableMobileDebug = async (
 };
 
 export default defineClientConfig({
+  layouts: { Layout: ArticleLayout },
   enhance: ({ router }) => {
     if (typeof window === "undefined") return;
 

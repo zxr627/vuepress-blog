@@ -1,5 +1,6 @@
 import { defineUserConfig } from "vuepress";
 import { viteBundler } from "@vuepress/bundler-vite";
+import { SHARE_CONFIG } from "vuepress-plugin-components";
 import theme from "./theme.js";
 
 export default defineUserConfig({
@@ -10,7 +11,14 @@ export default defineUserConfig({
   description: "Zxr's Blog",
   theme,
   bundler: viteBundler({
-    viteOptions: {},
+    viteOptions: {
+      define: {
+        __WECHAT_SHARE__: JSON.stringify({
+          ...SHARE_CONFIG.qrcode,
+          name: "微信扫码分享",
+        }),
+      },
+    },
     vuePluginOptions: {},
   }),
   plugins: [
