@@ -1,25 +1,75 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { usePageFrontmatter } from "vuepress/client";
 import Layout from "vuepress-theme-hope/layouts/Layout.js";
+import { isIOSTouchDevice } from "../touchCompatBrowser.mjs";
 
 declare const __WECHAT_SHARE__: { name: string; action: "qrcode"; shape: string };
 
 const frontmatter = usePageFrontmatter();
-const services = computed(() => {
+const qrService = __WECHAT_SHARE__;
+const article = computed(() => {
   // Share only the published article URL, never browser query parameters or hashes.
   const head = frontmatter.value.head ?? [];
   const meta = (key: string) =>
     head.find(([tag, attrs]) => tag === "meta" && attrs.property === key)?.[1].content;
-  const link = meta("og:url");
-  return meta("og:type") === "article" && link ? [{ ...__WECHAT_SHARE__, link }] : [];
+  const url = meta("og:url");
+  return meta("og:type") === "article" && url ? { title: meta("og:title"), url } : null;
 });
+
+const mobileShare = ref(false);
+const sharing = ref(false);
+const failedUrl = ref("");
+
+onMounted(() => {
+  mobileShare.value = typeof navigator.share === "function" && (
+    isIOSTouchDevice(navigator) ||
+    /Android|Mobile|HarmonyOS/i.test(navigator.userAgent) ||
+    window.matchMedia("(pointer: coarse) and (hover: none)").matches
+  );
+});
+
+const canShare = computed(() => {
+  const data = article.value;
+  return mobileShare.value && data && failedUrl.value !== data.url &&
+    (navigator.canShare?.(data) ?? true);
+});
+
+async function shareArticle() {
+  const data = article.value;
+  if (!data || sharing.value) return;
+
+  sharing.value = true;
+  try {
+    await navigator.share(data);
+  } catch (error) {
+    if (error instanceof Error && error.name === "AbortError") return;
+    failedUrl.value = data.url;
+  } finally {
+    sharing.value = false;
+  }
+}
 </script>
 
 <template>
   <Layout>
     <template #contentAfter>
-      <Share v-if="services.length" class="wechat-share" :services="services" />
+      <div v-if="article" class="wechat-share">
+        <button
+          v-if="canShare"
+          class="vp-share-button"
+          type="button"
+          :disabled="sharing"
+          @click="shareArticle"
+        >
+          <FontIcon icon="paper-plane" aria-hidden="true" />
+          分享文章
+        </button>
+        <template v-else>
+          <span v-if="failedUrl === article.url" role="status">系统分享不可用</span>
+          <Share :services="[{ ...qrService, link: article.url }]" />
+        </template>
+      </div>
     </template>
   </Layout>
 </template>
